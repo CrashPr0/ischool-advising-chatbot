@@ -123,6 +123,7 @@
                 <span class="topic-sub">Scholarships &amp; payments</span>
               </button>
             </li>
+
             <li>
               <button class="topic-btn" data-topic="MLIS core courses"
                 data-hint="What are the MLIS core courses?"
@@ -131,6 +132,7 @@
                 <span class="topic-sub">MLIS program</span>
               </button>
             </li>
+
             <li>
               <button class="topic-btn" data-topic="Apply to the MLIS program"
                 data-hint="How do I apply to the MLIS program?"
@@ -139,6 +141,7 @@
                 <span class="topic-sub">MLIS program</span>
               </button>
             </li>
+
             <li>
               <button class="topic-btn" data-topic="MLIS e-portfolio / culminating experience"
                 data-hint="What is the MLIS e-portfolio?"
@@ -147,6 +150,7 @@
                 <span class="topic-sub">MLIS program</span>
               </button>
             </li>
+
             <li>
               <button class="topic-btn" data-topic="MLIS advising"
                 data-hint="How do I schedule an MLIS advising appointment?"
@@ -155,6 +159,7 @@
                 <span class="topic-sub">MLIS program</span>
               </button>
             </li>
+
             <li>
               <button class="topic-btn" data-topic="MARA required courses"
                 data-hint="What are the MARA required courses?">
@@ -162,6 +167,7 @@
                 <span class="topic-sub">MARA program</span>
               </button>
             </li>
+
             <li>
               <button class="topic-btn" data-topic="MARA e-Portfolio"
                 data-hint="What is the MARA 289 e-Portfolio?">
@@ -226,10 +232,12 @@
           </div>
 
           <p id="export-chat-status" class="export-chat-status" role="status" aria-live="polite"></p>
+
           <p class="conversations-label">
-          Your conversations
-          <span>Saved on this browser</span>
+            Your conversations
+            <span>Saved on this browser</span>
           </p>
+
           <div class="chat-tabs" id="chat-tabs" role="tablist"
                aria-label="Conversations" aria-orientation="horizontal"></div>
 
@@ -238,6 +246,7 @@
             <div id="chat-box" class="chat-box is-empty" role="log"
                  aria-label="Conversation" aria-live="polite"
                  aria-relevant="additions"></div>
+
             <div class="empty-state" id="empty-state">
               <div class="empty-intro">
                 <p class="scope-notice" role="note">
@@ -246,32 +255,6 @@
                   and it is not for personal, emergency, or wellbeing issues.
                   <a href="https://ischool.sjsu.edu/advising-appointments" target="_blank" rel="noopener noreferrer">Contact an advisor</a>.
                 </p>
-              </div>
-
-              <div class="starter-block">
-                <p class="starter-label" id="starter-label">Suggested questions</p>
-                <div class="starter-grid" role="group" aria-labelledby="starter-label">
-                  <button type="button" class="starter-chip"
-                          data-question="How do I schedule an advising appointment?">
-                    <span class="starter-topic">General Advising</span>
-                    <span class="starter-question">How do I schedule an advising appointment?</span>
-                  </button>
-                  <button type="button" class="starter-chip"
-                          data-question="How do I add or drop a course?">
-                    <span class="starter-topic">Registration</span>
-                    <span class="starter-question">How do I add or drop a course?</span>
-                  </button>
-                  <button type="button" class="starter-chip"
-                          data-question="What are the ISDA core courses?">
-                    <span class="starter-topic">Degree Requirements</span>
-                    <span class="starter-question">What are the ISDA core courses?</span>
-                  </button>
-                  <button type="button" class="starter-chip"
-                          data-question="What are the MLIS core courses?">
-                    <span class="starter-topic">MLIS core courses</span>
-                    <span class="starter-question">What are the MLIS core courses?</span>
-                  </button>
-                </div>
               </div>
             </div>
           </div>
@@ -286,6 +269,7 @@
                 <option value="msis">MS Informatics (MSIS)</option>
               </select>
             </div>
+
             <div class="advisor-handoff">
               <button type="button" id="advisor-handoff-button" class="advisor-handoff-button" aria-label="Email an advisor: open a draft to review and edit">Email an advisor</button>
               <p class="advisor-handoff-note">Add a recipient before sending. Confirm the contact with iSchool: <a href="https://ischool.sjsu.edu/advising-appointments" target="_blank" rel="noopener noreferrer">Advising page</a></p>
@@ -302,6 +286,7 @@
                   choose one. Enter or Tab fills it in so you can edit it
                   before sending. Escape closes the list.
                 </span>
+
                 <input type="text" id="user-input"
                        role="combobox"
                        aria-autocomplete="list"
@@ -311,6 +296,7 @@
                        placeholder="Ask an advising question…"
                        autocomplete="off"
                        enterkeyhint="send" />
+
                 <ul id="question-suggestions" class="suggest-list" role="listbox"
                     aria-label="Suggested questions" hidden></ul>
 
@@ -343,71 +329,72 @@
                 </button>
               </div>
             </div>
+
             <p id="question-suggestions-status" class="sr-only" role="status"
                aria-live="polite"></p>
-
           </div>
 
           <div class="composer-footer">
-              <div class="reply-progress">
+            <div class="reply-progress">
               <span id="reply-status" role="status" aria-live="polite"></span>
 
               <button id="reply-action" type="button" hidden>
-              Cancel request
+                Cancel request
               </button>
-              </div>
-              <p id="voice-status" class="voice-status"
-                 role="status" aria-live="polite">
-                Type your question or use the microphone.
-              </p>
+            </div>
 
-              <details class="voice-tools" id="voice-tools">
-                <summary>
-                  Voice settings
-                  <span id="voice-support-badge"
-                        class="voice-support-badge" role="status">
-                    Checking browser support…
-                  </span>
-                </summary>
+            <p id="voice-status" class="voice-status"
+               role="status" aria-live="polite">
+              Type your question or use the microphone.
+            </p>
 
-                <div class="voice-controls">
-                  <label class="voice-select-label" for="voice-language-select">
-                    Language
-                    <select id="voice-language-select" autocomplete="language">
-                      <option value="en-US">English (US)</option>
-                      <option value="zh-CN">普通话（简体中文）</option>
-                    </select>
-                  </label>
+            <details class="voice-tools" id="voice-tools">
+              <summary>
+                Voice settings
+                <span id="voice-support-badge"
+                      class="voice-support-badge" role="status">
+                  Checking browser support…
+                </span>
+              </summary>
 
-                  <label class="voice-toggle-label" for="voice-reply-toggle">
-                    <input id="voice-reply-toggle" type="checkbox" />
-                    <span>Read replies aloud</span>
-                  </label>
+              <div class="voice-controls">
+                <label class="voice-select-label" for="voice-language-select">
+                  Language
+                  <select id="voice-language-select" autocomplete="language">
+                    <option value="en-US">English (US)</option>
+                    <option value="zh-CN">普通话（简体中文）</option>
+                  </select>
+                </label>
 
-                  <button id="voice-stop-button"
-                          class="voice-btn voice-btn-secondary" type="button">
-                    Stop audio
-                  </button>
-                </div>
+                <label class="voice-toggle-label" for="voice-reply-toggle">
+                  <input id="voice-reply-toggle" type="checkbox" />
+                  <span>Read replies aloud</span>
+                </label>
 
-                <p id="voice-privacy-note" class="voice-privacy-note">
-                  No audio is uploaded to this app's server. Your browser may use
-                  its own speech service; check your browser privacy settings
-                  before granting microphone access.
-                </p>
-              </details>
-
-              <div class="meta-row">
-                <span id="source-badge" class="meta-pill hidden"></span>
-                <span id="docs-badge" class="meta-pill hidden"></span>
+                <button id="voice-stop-button"
+                        class="voice-btn voice-btn-secondary" type="button">
+                  Stop audio
+                </button>
               </div>
 
-              <p class="chat-disclaimer">
-                This chatbot provides general program guidance only. It does not
-                access personal records, transcripts, or private academic information.
-                Questions are saved anonymized, with the question text and a timestamp only.
-                For individualized advising, please contact an advisor.
+              <p id="voice-privacy-note" class="voice-privacy-note">
+                No audio is uploaded to this app's server. Your browser may use
+                its own speech service; check your browser privacy settings
+                before granting microphone access.
               </p>
+            </details>
+
+            <div class="meta-row">
+              <span id="source-badge" class="meta-pill hidden"></span>
+              <span id="docs-badge" class="meta-pill hidden"></span>
+            </div>
+
+            <p class="chat-disclaimer">
+              This chatbot provides general program guidance only. It does not
+              access personal records, transcripts, or private academic information.
+              Questions are saved anonymized, with the question text and a timestamp only.
+              For individualized advising, please contact an advisor.
+            </p>
           </div>
         </div>
       </section>
