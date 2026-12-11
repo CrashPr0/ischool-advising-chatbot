@@ -202,12 +202,18 @@ def test_script_program_starters_mirror_the_catalog():
             assert by_id[suggestion_id]["text"] == text
 
 
-def test_page_starter_chips_match_the_shared_fallback():
-    template = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
-    chips = re.findall(r'class="starter-chip"\s+data-question="([^"]+)"', template)
-    by_id = {item["id"]: item for item in _catalog()["questions"]}
-    assert chips == [by_id[name]["text"] for name in _catalog()["fallback_starter_ids"]]
+def test_page_does_not_display_welcome_starter_chips():
+    template = (ROOT / "templates" / "index.html").read_text(
+        encoding="utf-8"
+    )
 
+    assert 'class="starter-block"' not in template
+    assert 'class="starter-chip"' not in template
+    assert 'id="starter-label"' not in template
+
+    # Keep program selection and the chat available.
+    assert 'id="program-select"' in template
+    assert 'id="chat-box"' in template
 
 def test_docs_sample_chips_carry_program_tags():
     docs = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")

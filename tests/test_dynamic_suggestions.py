@@ -74,25 +74,23 @@ def _sign_in(client):
     return response.get_json()["csrf"]
 
 
-def test_catalog_ids_are_stable_and_the_fallback_four_match_the_empty_chat():
+def test_catalog_ids_are_stable_and_fallback_questions_remain_valid():
     catalog = _catalog()
     ids = [item["id"] for item in catalog["questions"]]
+
     assert len(ids) == len(set(ids))
     assert all(item["pinned"] is False for item in catalog["questions"])
-    # No program selected: program-neutral chips first, one per main program.
+
+    # Keep the catalog valid even though welcome cards are no longer displayed.
     assert catalog["fallback_starter_ids"] == [
         _id_for("How do I schedule an advising appointment?"),
         _id_for("How do I add or drop a course?"),
         _id_for("What are the ISDA core courses?"),
         _id_for("What are the MLIS core courses?"),
     ]
-    template = (ROOT / "templates/index.html").read_text(encoding="utf-8")
-    for suggestion_id in catalog["fallback_starter_ids"]:
-        text = next(
-            item["text"] for item in catalog["questions"] if item["id"] == suggestion_id
-        )
-        assert f'data-question="{text}"' in template
 
+    for suggestion_id in catalog["fallback_starter_ids"]:
+        assert suggestion_id in ids
 
 def test_picks_store_a_timestamp_and_drop_typed_text(tmp_path):
     store = _store(tmp_path)
