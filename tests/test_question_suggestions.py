@@ -41,27 +41,28 @@ def _catalog():
     return load_question_suggestions()
 
 
-def test_catalog_covers_topic_samples_and_starter_chips():
+def test_catalog_covers_topic_samples_without_welcome_starter_chips():
     questions = _catalog()
     texts = {item["text"] for item in questions}
+
     assert len(texts) == len(questions)
     assert len(questions) >= 20
 
-    template = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
+    template = (ROOT / "templates" / "index.html").read_text(
+        encoding="utf-8"
+    )
+
     samples = []
     for payload in re.findall(r"data-samples='([^']+)'", template):
         samples.extend(json.loads(payload))
+
+    # Topic samples still need matching questions in the catalog.
     assert samples
     assert set(samples) <= texts
 
-    starters = re.findall(
-        r'class="starter-chip"[^>]*data-question="([^"]+)"',
-        template,
-    )
-    assert len(starters) == 4
-    assert len(starters) == len(set(starters))
-    assert set(starters) <= texts
-    assert "sample-chips-area" not in template
+    # The welcome cards have been removed.
+    assert 'class="starter-chip"' not in template
+    assert 'id="starter-label"' not in template
 
 
 def test_course_prompts_quote_catalog_titles():

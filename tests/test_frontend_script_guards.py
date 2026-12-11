@@ -269,27 +269,18 @@ async function check({ body = {}, ok = false, parseError, fetchError, cancelled 
     assert completed.returncode == 0, completed.stderr + completed.stdout
 
 
-def test_index_welcome_chips_reuse_topic_samples():
-    """The empty state offers real buttons whose questions already exist."""
+def test_index_welcome_has_no_suggested_question_cards():
+    """Keep the scope notice and chat controls without welcome question cards."""
     template = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
-    samples = []
-    for payload in re.findall(r"data-samples='([^']+)'", template):
-        samples.extend(json.loads(payload))
 
-    starters = re.findall(
-        r'class="starter-chip"[^>]*data-question="([^"]+)"',
-        template,
-    )
-    assert 3 <= len(starters) <= 6
-    assert len(starters) == len(set(starters))
-    assert starters
-    for question in starters:
-        assert question in samples
-        assert f">{question}</span>" in template
+    assert 'class="starter-block"' not in template
+    assert 'class="starter-chip"' not in template
+    assert 'id="starter-label"' not in template
 
     assert 'id="empty-state"' in template
-    assert 'role="group" aria-labelledby="starter-label"' in template
-    assert template.count('class="starter-chip"') == len(starters)
+    assert 'class="scope-notice"' in template
+    assert 'id="chat-box"' in template
+    assert 'id="program-select"' in template
 
 
 def test_docs_page_voice_init_and_clear_do_not_throw(tmp_path):
